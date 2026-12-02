@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadro de servidores | Portal SEMEC</title>
+<meta name="description" content="Quadro de servidores das escolas, carteira funcional e perfil formativo do professor — Portal SEMEC.">
+<script src="js/manutencao.js"></script>
+<script>
+  // O visual vem do Portal (um só padrão). No GitHub Pages o Portal fica na pasta ao lado.
+  window.PORTAL = location.hostname.endsWith('github.io') ? '../portalsemec_tgamt/' : 'portal/';
+  document.write('<link rel="stylesheet" href="' + window.PORTAL + 'css/portal.css">');
+  document.write('<link rel="icon" href="' + window.PORTAL + 'assets/marca/emblema-portal-semec.webp" type="image/webp">');
+</script>
+<link rel="stylesheet" href="css/area.css">
+<link rel="stylesheet" href="css/quadro.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Menu lateral (o mesmo do Portal): abre pelo botão ☰. Cada um vê o menu de quem é: escola ou professor. -->
+  <aside class="sidebar" id="menu-lateral" aria-label="Menu principal" inert>
+    <div class="sidebar-brand">
+      <img id="marcaMenu" alt="">
+      <div>
+        <strong>Portal SEMEC</strong>
+        <span id="menuArea">Quadro de servidores</span>
+      </div>
+    </div>
+    <button class="sidebar-close" type="button" aria-label="Fechar menu" data-menu-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="nav">
+      <!-- Equipe gestora da escola -->
+      <div class="nav-group" data-modo="escola">
+        <p>Quadro da escola</p>
+        <a href="#/inicio" data-lugar="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início</a>
+        <a href="#/quadro" data-lugar="quadro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M10.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/></svg>Quem atua na escola</a>
+        <a href="#/incluir" data-lugar="incluir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 8v6M14 11h6"/></svg>Incluir servidor</a>
+        <a href="#/revisar" data-lugar="revisar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4M9 12l2 2 4-4"/></svg>Revisar o quadro</a>
+      </div>
+      <div class="nav-group" data-modo="escola">
+        <p>Carteira funcional</p>
+        <a href="#/carteiras" data-lugar="carteiras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.5 1.7-2.3 3-2.3s2.5.8 3 2.3M14 10h4M14 13h4"/></svg>Fotos e carteiras</a>
+        <a href="#/formulario" data-lugar="formulario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Formulário da carteira</a>
+        <a href="#/emails" data-lugar="emails"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>E-mails institucionais</a>
+      </div>
+      <!-- Professor (entra com o e-mail @professor) -->
+      <div class="nav-group" data-modo="professor">
+        <p>Meu perfil</p>
+        <a href="#/inicio" data-lugar="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início</a>
+        <a href="#/minha-carteira" data-lugar="minha-carteira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.5 1.7-2.3 3-2.3s2.5.8 3 2.3M14 10h4M14 13h4"/></svg>Minha carteira</a>
+        <a href="#/meus-certificados" data-lugar="meus-certificados"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Meus certificados</a>
+        <a href="#/historico" data-lugar="historico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4M12 8v4l3 2"/></svg>Histórico formativo</a>
+        <a href="#/calculadora" data-lugar="calculadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculadora da Formação</a>
+        <a href="#/meus-dados" data-lugar="meus-dados"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Meus dados</a>
+      </div>
+      <div class="nav-group">
+        <p>Ajuda e conta</p>
+        <a id="linkContato" href="https://formacaocontinuada-hue.github.io/central-certificados-semec/entrar-em-contato.html?de=quadro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Contato Administrativo</a>
+        <a id="linkEscola" data-modo="escola" href="../area-da-escola/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Voltar à Área da Escola</a>
+        <button type="button" data-modo="escola" data-acao="trocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Trocar de pessoa</button>
+        <button type="button" data-acao="sairAparelho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>Sair deste aparelho</button>
+        <a id="linkPortal" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Página inicial do Portal</a>
+      </div>
+    </nav>
+  </aside>
+  <button class="backdrop" type="button" aria-label="Fechar menu" data-menu-close hidden></button>
+
+  <header class="topbar" id="topo" hidden>
+    <div class="topbar-left">
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">
+        <span></span><span></span><span></span>
+      </button>
+      <div>
+        <p id="caminhoTopo">Portal SEMEC / Quadro de servidores</p>
+        <h1 id="tituloTela">Início</h1>
+      </div>
+    </div>
+    <a class="user-summary af-quem" id="quemLink" href="#/inicio" aria-label="Quem está usando">
+      <span class="af-ini" id="quemIni"></span>
+      <div>
+        <strong id="quemNome"></strong>
+        <span id="quemIlha"></span>
+      </div>
+    </a>
+  </header>
+
+  <main class="main" id="conteudo" tabindex="-1">
+    <div class="content" id="tela"></div>
+  </main>
+
+  <div class="af-aviso" id="aviso" role="status" hidden></div>
+
+  <script src="js/exemplo.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/telas-entrada.js"></script>
+  <script src="js/telas-quadro.js"></script>
+  <script src="js/telas-carteira.js"></script>
+  <script src="js/telas-professor.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ajuda.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* QUADRO DE SERVIDORES — só o que esta área tem de próprio. O resto é o padrão do Portal e das áreas (area.css). */
+
+/* Cada um vê o menu de quem é: escola ou professor */
+body[data-modo="professor"] [data-modo="escola"],
+body[data-modo="escola"] [data-modo="professor"] { display: none !important; }
+
+/* Entrada */
+.qs-intro { margin: 8px 0 0; color: rgba(255, 255, 255, 0.86); max-width: 34ch; }
+.qs-portas button { align-items: center; }
+.qs-portas img { width: 64px; height: 64px; object-fit: contain; flex: 0 0 auto; }
+.qs-email { display: flex; align-items: stretch; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.qs-email input { flex: 1; min-width: 0; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.qs-email b { display: flex; align-items: center; padding: 0 10px; background: var(--blue-soft, #eaf4ff); color: var(--navy); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+@media (max-width: 520px) { .qs-email { flex-direction: column; } .qs-email b { padding: 6px 10px; } }
+
+/* Números com 4 itens */
+.af-numeros:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 640px) { .af-numeros:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Lista do quadro */
+.qs-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+.qs-barra .af-busca { flex: 1 1 240px; margin: 0; }
+.qs-linha { align-items: center; }
+.qs-mini { width: 42px; height: 56px; flex: 0 0 auto; border-radius: 8px; object-fit: cover; }
+.qs-sem-foto { display: grid; place-items: center; background: var(--blue-soft, #eaf4ff); color: var(--navy); font-weight: 800; }
+.qs-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.qs-pills .pill { font-size: 0.72rem; }
+.qs-falta { color: #9a5b00 !important; font-weight: 700; }
+.qs-saiu { margin-top: 12px; }
+
+/* Uma pessoa */
+.qs-pessoa { display: flex; gap: 16px; align-items: flex-start; }
+.qs-pessoa .qs-foto, .qs-resp .qs-foto { width: 120px; height: 160px; flex: 0 0 auto; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); font-size: 1.6rem; }
+.qs-pessoa h2 { margin: 2px 0 4px; }
+.qs-pessoa p { margin: 4px 0; }
+.qs-arquivo { position: relative; overflow: hidden; cursor: pointer; }
+.qs-arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.qs-foto-exemplo { display: grid; place-content: center; text-align: center; gap: 4px; }
+.qs-foto-exemplo small { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+.qs-resp { display: flex; gap: 16px; align-items: flex-start; }
+.qs-resp .data-list { flex: 1; min-width: 0; }
+@media (max-width: 520px) { .qs-pessoa, .qs-resp { flex-direction: column; } }
+
+/* Revisão */
+.qs-revisa { align-items: center; flex-wrap: wrap; }
+.qs-revisa.ok { background: #f3fbf5; }
+.qs-revisa-acoes { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.qs-revisa-acoes .button { min-height: 38px; padding: 6px 14px; }
+
+/* Formulário: link */
+.qs-link input { width: 100%; }
+
+/* Histórico e calculadora */
+.qs-resumo { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.qs-resumo span { display: grid; padding: 8px 12px; border-radius: 12px; background: var(--blue-soft, #eaf4ff); color: var(--muted); font-size: 0.82rem; }
+.qs-resumo b { color: var(--navy); font-size: 1.1rem; }
+.qs-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 1.4fr) 56px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.qs-calc div { display: grid; }
+.qs-calc div span { color: var(--muted); font-size: 0.86rem; }
+.qs-calc .af-barra { width: 100%; }
+.qs-calc strong { color: var(--navy); font-size: 1.2rem; text-align: right; }
+
+/* Carteira digital (mesmas cores da carteira impressa) */
+.qs-carteira { max-width: 360px; margin: 0 auto; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--shadow-lg, 0 18px 40px rgba(6, 42, 90, 0.18)); border: 1px solid var(--line); }
+.qs-cart-topo { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: linear-gradient(90deg, #0b1f45, #13336b); color: #fff; border-bottom: 4px solid #d8a937; }
+.qs-cart-topo img { width: 52px; height: 52px; object-fit: contain; }
+.qs-cart-topo span { display: grid; line-height: 1.15; }
+.qs-cart-topo b { font-size: 1.15rem; letter-spacing: 0.02em; }
+.qs-cart-topo small { font-size: 0.72rem; opacity: 0.9; }
+.qs-cart-meio { display: flex; gap: 14px; align-items: center; padding: 16px; }
+.qs-cart-foto { width: 96px; height: 128px; flex: 0 0 auto; border-radius: 6px; object-fit: cover; border: 3px solid #d8a937; font-size: 1.5rem; }
+.qs-cart-meio h2 { margin: 0 0 6px; font-size: 1.1rem; color: #0b1f45; }
+.qs-cart-meio p { margin: 2px 0; color: var(--muted); font-size: 0.9rem; }
+.qs-cart-qr { display: grid; place-items: center; padding: 6px 16px 14px; }
+.qs-cart-qr img, .qs-cart-qr canvas { width: 190px; height: 190px; }
+.qs-cart-rodape { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #0b1f45; color: #fff; font-size: 0.82rem; border-top: 4px solid #d8a937; }
+.qs-cart-rodape b { text-align: center; padding: 6px 10px; border-radius: 999px; background: linear-gradient(135deg, #f3d27a, #c6922a); color: #0b1f45; font-size: 0.78rem; }
+body.qs-claro .main { background: #fff; }
+body.qs-claro .qs-carteira { transform: scale(1.04); }
+
+/* Feliz aniversário (mesmo da Área do Formador) */
+.af-aniver .af-guia { border-color: #e2a61a; background: linear-gradient(90deg, #fff4d6, #ffffff 75%); }
+.af-aniver .af-guia img { width: 150px; height: 150px; }
+@media (max-width: 520px) { .af-aniver .af-guia { flex-direction: column; text-align: center; } .af-aniver .af-guia img { width: 170px; height: 170px; } }
