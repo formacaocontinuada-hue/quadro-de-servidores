@@ -87,7 +87,12 @@
         anos.map((a) => painel(String(a), 'Certificados de ' + a, eu().certificados.filter((c) => c.ano === a).map((c) =>
           AF.certLinha({ titulo: c.evento, meta: c.formacao + ' · ' + c.data + ' · ' + c.horas + ' horas',
             botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id) + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id) + '"' }] })).join(''),
-          eu().certificados.filter((c) => c.ano === a).reduce((s, c) => s + c.horas, 0) + ' horas')).join('')
+          eu().certificados.filter((c) => c.ano === a).reduce((s, c) => s + c.horas, 0) + ' horas')).join('') +
+        ((eu().externos || []).length ? painel('De outra instituição', 'Certificados que a SEMEC não emite',
+          '<p>Você esteve nestes eventos, mas o certificado é de <b>quem promoveu</b>. Ele foi enviado para o e-mail que você usou na inscrição. Procure também no spam e em "Promoções".</p>' +
+          '<ul>' + eu().externos.map((x) => '<li><b>' + esc(x.evento) + '</b> — emitido pelo <b>' + esc(x.quem) + '</b>' +
+            (x.email ? ', enviado para <b>' + esc(x.email) + '</b>' : '') + '.</li>').join('') + '</ul>' +
+          '<p>A SEMEC não emite nem reenvia esses certificados. Se não achar o e-mail, fale com a instituição que promoveu o evento.</p>') : '')
     };
   };
 

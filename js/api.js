@@ -63,7 +63,7 @@
   function aplicarProfessor(P) {
     D.perfilProfessor = {}; D.perfilProfessor[P.id] = {
       nome: P.nome, cargo: P.cargo, escola: P.escola, vinculo: P.vinculo, aniversario: P.aniversario, contato: P.contato,
-      codigoQR: P.carteira ? P.carteira.qr : '', certificados: P.certificados || [], metas: P.metas || []
+      codigoQR: P.carteira ? P.carteira.qr : '', certificados: P.certificados || [], externos: P.externos || [], metas: P.metas || []
     };
     D.professores = [{ p: P.id, email: P.email }];
     D.anoCarteira = P.anoCarteira; D.ano = P.ano;
