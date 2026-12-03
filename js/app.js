@@ -16,7 +16,7 @@
   if (AF.acesso && !(AF.acesso.ate > Date.now())) { AF.acesso = null; AF.gravar('ae-acesso', null); }
   if (AF.acesso) D.escola = AF.acesso.nome;
   AF.usuario = AF.acesso ? AF.ler('ae-usuario') : null;
-  if (AF.usuario && !D.equipe.some((f) => f.id === AF.usuario.id)) AF.usuario = null;
+  if (AF.usuario && AF.modoTeste !== false && !D.equipe.some((f) => f.id === AF.usuario.id)) AF.usuario = null; // com o Apps Script, a conferência é no api.js
   // Professor: lembrança própria deste aparelho
   AF.prof = AF.ler('qs-professor');
   if (AF.prof && !(AF.prof.ate > Date.now() && D.perfilProfessor[AF.prof.p])) { AF.prof = null; AF.gravar('qs-professor', null); }

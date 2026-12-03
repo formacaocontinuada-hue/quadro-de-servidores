@@ -121,6 +121,24 @@
     }, falhou);
   };
 
+  /* ---------- certificados do professor: ver e baixar o PDF ---------- */
+  AF.abrirPdf = (id, baixar) => {
+    const jan = baixar ? null : window.open('', '_blank');
+    AF.api('cert.pdf', { id }, baixar ? 'Baixando o certificado…' : 'Abrindo o certificado…').then((r) => {
+      const bin = atob(r.pdf); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      if (baixar) { const a = document.createElement('a'); a.href = url; a.download = r.nome; document.body.appendChild(a); a.click(); a.remove(); }
+      else if (jan) jan.location.href = url; else window.open(url, '_blank');
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }, (e) => { if (jan) jan.close(); falhou(e); });
+  };
+  const testeOriginal = AF.ACOES.teste;
+  AF.ACOES.teste = (el, ev) => {
+    const t = el.dataset.t;
+    if ((t === 'abrir' || t === 'baixar') && el.dataset.id) return AF.abrirPdf(el.dataset.id, t === 'baixar');
+    return testeOriginal ? testeOriginal(el, ev) : AF.aviso('Ainda não disponível.');
+  };
+
   /* ---------- fotos ---------- */
   const telaPessoa = AF.TELAS.pessoa;
   AF.TELAS.pessoa = (partes) => {

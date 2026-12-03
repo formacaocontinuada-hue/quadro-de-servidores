@@ -60,7 +60,7 @@
           '<div id="qrCarteira" class="qs-cart-qr" role="img" aria-label="QR da carteira"></div>' +
           '<div class="qs-cart-rodape"><span>Carteira Funcional<br>e de Benefícios</span><b>Validade<br>' + D.anoCarteira + '</b></div>' +
         '</section>' +
-        '<p class="af-quando">Emitida pela escola em ' + esc(q.carteira) + '. O QR só serve para a presença: não tem CPF nem outro dado pessoal. No teste, o QR é de exemplo.</p>' +
+        '<p class="af-quando">Emitida pela escola em ' + esc(q.carteira) + '. O QR só serve para a presença: não tem CPF nem outro dado pessoal.' + (AF.modoTeste === false ? '' : ' No teste, o QR é de exemplo.') + '</p>' +
         acoes(botao('telaClara', 'Deixar a tela bem clara para ler o QR', 'button-ghost')),
       depois: () => desenharQR(P.codigoQR)
     };
@@ -85,7 +85,7 @@
         (anos.length ? '' : painel('Em breve', 'Seus certificados', '<p>Os seus certificados vão aparecer aqui. Estamos ligando esta parte ao Portal. Enquanto isso, eles continuam na Central de Certificados.</p>')) +
         anos.map((a) => painel(String(a), 'Certificados de ' + a, eu().certificados.filter((c) => c.ano === a).map((c) =>
           AF.certLinha({ titulo: c.evento, meta: c.formacao + ' · ' + c.data + ' · ' + c.horas + ' horas',
-            botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }] })).join(''),
+            botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id) + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id) + '"' }] })).join(''),
           eu().certificados.filter((c) => c.ano === a).reduce((s, c) => s + c.horas, 0) + ' horas')).join('')
     };
   };
