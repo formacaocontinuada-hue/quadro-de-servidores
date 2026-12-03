@@ -83,7 +83,7 @@
         if (AF.usuario && !D.equipe.some((g) => g.id === AF.usuario.id)) { AF.usuario = null; AF.gravar('ae-usuario', null); }
       });
     }
-    return AF.api('entrada.escolas', null, 'Abrindo…').then((r) => { D.escolas = r.escolas; });
+    return AF.api('entrada.escolas', null, 'Abrindo…').then((r) => { D.escolas = r.escolas.map((e) => Object.assign(e, { detalhe: e.detalhe.length > 5 ? e.detalhe : '' })); });
   };
   const recarregar = () => AF.preparar().then(() => AF.desenhar(), falhou);
 

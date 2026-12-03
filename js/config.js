@@ -4,5 +4,5 @@
   Cole aqui o endereço que termina em /exec (Implantar → Gerenciar implantações → App da Web).
 */
 window.QS_CONFIG = {
-  API: ''
+  API: 'https://script.google.com/macros/s/AKfycbyeA8ctwuQkMx_V2U8xG2Kb8wUu7RtaIm0i5sLpgpnDyyT5_wN52suXarxGzssaNvw8/exec'
 };
