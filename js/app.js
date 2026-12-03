@@ -105,6 +105,7 @@
   AF.ACOES.voltar = () => { if (history.length > 1) history.back(); else location.hash = '#/inicio'; };
   AF.ACOES.trocar = () => { AF.gravar('ae-usuario', null); AF.usuario = null; location.hash = '#/inicio'; AF.desenhar(); };
   AF.ACOES.sairAparelho = () => {
+    if (AF.api) AF.api('entrada.sair').catch(() => {});
     if (AF.modo() === 'professor') { AF.gravar('qs-professor', null); AF.prof = null; }
     else { AF.gravar('ae-acesso', null); AF.gravar('ae-usuario', null); AF.acesso = null; AF.usuario = null; }
     AF.estado.entrada = { passo: 'quem' }; location.hash = '#/inicio'; AF.desenhar();
@@ -133,5 +134,6 @@
   });
   window.addEventListener('hashchange', () => AF.desenhar());
 
-  AF.desenhar();
+  // Com o Apps Script ligado, os dados chegam antes da primeira tela (no teste, já estão no exemplo)
+  (AF.preparar ? AF.preparar() : Promise.resolve()).then(() => AF.desenhar(), (e) => { console.error(e); AF.desenhar(); AF.aviso((e && e.message) || 'Não consegui carregar agora. Tente de novo.'); });
 })(window.AF);

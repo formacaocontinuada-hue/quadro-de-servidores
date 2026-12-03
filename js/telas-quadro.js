@@ -11,6 +11,9 @@
   const MESES_REVISAO = 2;
   const hojeBR = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
   AF.hojeBR = hojeBR;
+  // Listas que podem vir como texto (teste) ou como { id, nome } (Apps Script)
+  AF.nomeDe = (lista, id) => { const x = (lista || []).find((c) => (typeof c === 'string' ? c : c.id) === id); return x ? (typeof x === 'string' ? x : x.nome) : id; };
+  AF.ACOES.imprimirUma = () => AF.aviso('No teste a carteira não é gerada: o PDF de verdade vem do modelo do Drive.');
 
   // Situação de cada pessoa, para a linha e os números
   const semFoto = (p) => p.foto !== 'ENVIADA';
@@ -21,6 +24,7 @@
     p.email ? '' : pill('pill-waiting', 'Sem e-mail institucional')
   ].join(' ');
   function revisao() {
+    if (!D.revisao.ultima) return { ultima: 'ainda não feita', proxima: 'agora', atrasada: true, por: '—' };
     const ult = new Date(D.revisao.ultima + 'T12:00:00'); const prox = new Date(ult); prox.setMonth(prox.getMonth() + MESES_REVISAO);
     const iso = prox.toISOString().slice(0, 10);
     return { ultima: AF.dataBR(D.revisao.ultima), proxima: AF.dataBR(iso), atrasada: iso <= AF.hoje(), por: D.revisao.por };
@@ -106,7 +110,7 @@
                   p.foto === 'ENVIADA' ? botao('recusarFoto', 'Recusar a foto', 'button-ghost', ' data-id="' + p.id + '"') : '') +
                 '<p class="af-quando">A pessoa também pode mandar a foto pelo <a href="#/formulario">formulário da carteira</a>.</p>'))) +
         painel('Carteira funcional e de benefícios', 'Carteira ' + D.anoCarteira,
-          (p.carteira ? '<p>' + pill('pill-ok', 'Emitida em ' + p.carteira) + '</p>' + acoes(botao('teste', 'Imprimir de novo', 'button-ghost', ' data-t="imprimir"'), botao('reemitir', 'Reemitir (perdeu ou mudou dado)', 'button-ghost', ' data-id="' + p.id + '"'))
+          (p.carteira ? '<p>' + pill('pill-ok', 'Emitida em ' + p.carteira) + '</p>' + acoes(botao('imprimirUma', 'Imprimir de novo', 'button-ghost', ' data-id="' + p.id + '"'), botao('reemitir', 'Reemitir (perdeu ou mudou dado)', 'button-ghost', ' data-id="' + p.id + '"'))
             : (p.foto === 'ENVIADA' ? '<p>Já tem foto: pode emitir a carteira.</p>' + acoes(botao('emitirUma', 'Emitir a carteira', 'button-primary', ' data-id="' + p.id + '"'))
               : '<p>Sem foto, não há carteira. Primeiro a foto.</p>'))) +
         painel('Quadro', 'Não atua mais aqui?', '<p>Se a pessoa saiu da escola, marque aqui. Nenhum motivo é pedido.</p>' + acoes(link('#/pessoa/' + p.id + '/saiu', 'Marcar que não atua mais', 'button-ghost')))
@@ -178,12 +182,12 @@
     } else if (I.passo === 2) {
       corpo = guia('quadro-servidores-04', 'Agora o <b>cargo ou função</b> e o <b>tipo de vínculo</b> de ' + esc(I.nome.split(' ')[0]) + '. Estagiários e terceirizados também entram no quadro.') +
         '<section class="panel af-form"><div class="af-dois">' +
-          campo('Cargo ou função', '<select id="iCargo"><option value="">Escolha…</option>' + D.cargos.map((c) => '<option' + (c === I.cargo ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>') +
-          campo('Tipo de vínculo', '<select id="iVinculo"><option value="">Escolha…</option>' + D.vinculos.map((v) => '<option' + (v === I.vinculo ? ' selected' : '') + '>' + esc(v) + '</option>').join('') + '</select>') + '</div>' +
+          campo('Cargo ou função', '<select id="iCargo"><option value="">Escolha…</option>' + D.cargos.map((c) => (typeof c === 'string' ? { id: c, nome: c } : c)).map((c) => '<option value="' + esc(c.id) + '"' + (c.id === I.cargo ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>') +
+          campo('Tipo de vínculo', '<select id="iVinculo"><option value="">Escolha…</option>' + D.vinculos.map((v) => (typeof v === 'string' ? { id: v, nome: v } : v)).map((v) => '<option value="' + esc(v.id) + '"' + (v.id === I.vinculo ? ' selected' : '') + '>' + esc(v) + '</option>').join('') + '</select>') + '</div>' +
           acoes(botao('incluirCargo', 'Continuar'), botao('incluirIr', 'Voltar', 'button-ghost', ' data-ir="1"')) + '</section>';
     } else {
       corpo = guia('quadro-servidores-01', 'Confira e toque em <b>Incluir no quadro</b>.') +
-        '<section class="panel"><dl class="data-list">' + [['Nome', I.nome], ['Cargo ou função', I.cargo], ['Vínculo', I.vinculo], ['Escola', D.escola], ['Quem está incluindo', AF.usuario.nome]]
+        '<section class="panel"><dl class="data-list">' + [['Nome', I.nome], ['Cargo ou função', AF.nomeDe(D.cargos, I.cargo)], ['Vínculo', AF.nomeDe(D.vinculos, I.vinculo)], ['Escola', D.escola], ['Quem está incluindo', AF.usuario.nome]]
           .map((r) => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
         acoes(botao('incluirSalvar', 'Incluir no quadro'), botao('incluirIr', 'Voltar', 'button-ghost', ' data-ir="2"')) + '</section>';
     }
@@ -212,7 +216,7 @@
   };
   AF.ACOES.incluirSalvar = () => {
     const I = AF.estado.incluir;
-    const p = { id: AF.novoId('p'), nome: I.nome, cargo: I.cargo, vinculo: I.vinculo, email: '', foto: 'SEM', carteira: '' };
+    const p = { id: AF.novoId('p'), nome: I.nome, cargo: AF.nomeDe(D.cargos, I.cargo), vinculo: AF.nomeDe(D.vinculos, I.vinculo), email: '', foto: 'SEM', carteira: '' };
     D.pessoas.push(p); AF.registrar('incluiu ' + p.nome + ' no quadro'); AF.estado.incluir = { passo: 0 };
     AF.aviso(p.nome + ' entrou no quadro. Agora falta a foto.'); location.hash = '#/pessoa/' + p.id;
   };

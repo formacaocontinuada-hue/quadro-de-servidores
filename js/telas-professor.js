@@ -82,6 +82,7 @@
     return {
       titulo: 'Meus certificados', lugar: 'meus-certificados', caminho: [['Meus certificados']],
       html: guia('central-certificados-02', 'Aqui estão os seus certificados. Toque em <b>Ver</b> para abrir ou em <b>Baixar</b> para guardar. Algum certificado errado ou faltando? Peça para a escola pedir a correção.') +
+        (anos.length ? '' : painel('Em breve', 'Seus certificados', '<p>Os seus certificados vão aparecer aqui. Estamos ligando esta parte ao Portal. Enquanto isso, eles continuam na Central de Certificados.</p>')) +
         anos.map((a) => painel(String(a), 'Certificados de ' + a, eu().certificados.filter((c) => c.ano === a).map((c) =>
           AF.certLinha({ titulo: c.evento, meta: c.formacao + ' · ' + c.data + ' · ' + c.horas + ' horas',
             botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar"' }] })).join(''),
@@ -95,6 +96,7 @@
     return {
       titulo: 'Histórico formativo', lugar: 'historico', caminho: [['Histórico formativo']],
       html: guia('em-dados-01', 'A sua trajetória de formação, ano por ano. Cada linha é uma formação com certificado.') +
+        (anos.length ? '' : painel('Em breve', 'Seu histórico', '<p>O histórico aparece aqui junto com os certificados. Estamos ligando esta parte ao Portal.</p>')) +
         anos.map((a) => {
           const itens = eu().certificados.filter((c) => c.ano === a);
           const porItem = {}; itens.forEach((c) => { porItem[c.formacao] = (porItem[c.formacao] || 0) + c.horas; });
@@ -117,7 +119,7 @@
     return {
       titulo: 'Calculadora da Formação', lugar: 'calculadora', caminho: [['Calculadora da Formação']],
       html: guia('calculadora', 'Quanto você já tem de formação em <b>' + ano() + '</b>, separado por item. A conta usa os seus certificados e as cargas previstas nas regras do ano.') +
-        painel('Ano de ' + ano(), 'Sua formação no ano', linhas +
+        painel('Ano de ' + ano(), 'Sua formação no ano', (metas.length ? linhas : '<p>As metas do ano entram aqui quando as regras de ' + ano() + ' forem cadastradas. Enquanto isso, use a Calculadora completa.</p>') +
           '<p class="af-quando">A porcentagem é: horas que você fez ÷ horas previstas × 100. Falta algum certificado? Peça para a escola pedir a correção.</p>' +
           acoes('<a class="button button-ghost" href="' + CALCULADORA + '" target="_blank" rel="noopener">Abrir a Calculadora completa</a>'))
     };

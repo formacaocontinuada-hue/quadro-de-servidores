@@ -25,7 +25,7 @@
         painel('Emitir', 'Emitir as carteiras de quem já tem foto',
           (L ? '<p class="af-passos">' + (L.fim ? 'Pronto: ' : 'Emitindo ') + L.feitos + ' de ' + L.lista.length + ' ' + AF.barra(L.feitos, L.lista.length) + '</p>' +
               (L.fim ? '<p>' + L.feitos + (L.feitos === 1 ? ' carteira pronta' : ' carteiras prontas') + ', 4 por folha A4 deitada (' + Math.ceil(L.feitos / 4) + (Math.ceil(L.feitos / 4) === 1 ? ' folha' : ' folhas') + ').</p>' +
-                acoes(botao('teste', 'Abrir o PDF para imprimir', 'button-primary', ' data-t="imprimir"'), botao('teste', 'Baixar o PDF', 'button-ghost', ' data-t="imprimir"'), botao('loteFechar', 'Fechar', 'button-ghost'))
+                acoes(botao('abrirPdf', 'Abrir o PDF para imprimir', 'button-primary'), botao('abrirPdf', 'Baixar o PDF', 'button-ghost', ' data-baixar="1"'), botao('loteFechar', 'Fechar', 'button-ghost'))
                 : '<p class="af-quando">Não feche esta tela. Cada carteira leva alguns segundos.</p>' + acoes(botao('loteParar', 'Parar', 'button-ghost')))
             : (prontas.length ? '<p>' + prontas.length + (prontas.length === 1 ? ' pessoa tem' : ' pessoas têm') + ' foto e ainda não têm a carteira de ' + D.anoCarteira + '.</p>' + acoes(botao('loteEmitir', 'Emitir ' + prontas.length + (prontas.length === 1 ? ' carteira' : ' carteiras')))
               : '<p>Ninguém com foto esperando a carteira.</p>')) +
@@ -54,6 +54,7 @@
     };
     loteT = setTimeout(passo, 700);
   };
+  AF.ACOES.abrirPdf = () => AF.aviso('No teste o PDF não é gerado: o de verdade vem do modelo do Drive, 4 carteiras por folha.');
   AF.ACOES.loteParar = () => { clearTimeout(loteT); if (AF.estado.lote) AF.estado.lote.fim = true; AF.desenhar(true); };
   AF.ACOES.loteFechar = () => { AF.estado.lote = null; AF.desenhar(true); };
 
