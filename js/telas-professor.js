@@ -82,7 +82,8 @@
     return {
       titulo: 'Meus certificados', lugar: 'meus-certificados', caminho: [['Meus certificados']],
       html: guia('central-certificados-02', 'Aqui estão os seus certificados. Toque em <b>Ver</b> para abrir ou em <b>Baixar</b> para guardar. Algum certificado errado ou faltando? Peça para a escola pedir a correção.') +
-        (anos.length ? '' : painel('Em breve', 'Seus certificados', '<p>Os seus certificados vão aparecer aqui. Estamos ligando esta parte ao Portal. Enquanto isso, eles continuam na Central de Certificados.</p>')) +
+        (anos.length ? '' : painel('Nenhum ainda', 'Seus certificados', '<p>Ainda não há certificados no seu nome. Se você participou de uma formação e o certificado não aparece, fale com a <b>equipe gestora da sua escola</b>: ela pede a correção pela Área da Escola.</p>' +
+          acoes('<a class="button button-ghost" href="https://formacaocontinuada-hue.github.io/central-certificados-semec/" target="_blank" rel="noopener">Procurar na Central de Certificados</a>'))) +
         anos.map((a) => painel(String(a), 'Certificados de ' + a, eu().certificados.filter((c) => c.ano === a).map((c) =>
           AF.certLinha({ titulo: c.evento, meta: c.formacao + ' · ' + c.data + ' · ' + c.horas + ' horas',
             botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id) + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id) + '"' }] })).join(''),
@@ -96,7 +97,7 @@
     return {
       titulo: 'Histórico formativo', lugar: 'historico', caminho: [['Histórico formativo']],
       html: guia('em-dados-01', 'A sua trajetória de formação, ano por ano. Cada linha é uma formação com certificado.') +
-        (anos.length ? '' : painel('Em breve', 'Seu histórico', '<p>O histórico aparece aqui junto com os certificados. Estamos ligando esta parte ao Portal.</p>')) +
+        (anos.length ? '' : painel('Nenhum ainda', 'Seu histórico', '<p>O histórico aparece aqui quando houver certificados no seu nome, ano por ano.</p>' + acoes(link('#/meus-certificados', 'Ver Meus certificados', 'button-ghost')))) +
         anos.map((a) => {
           const itens = eu().certificados.filter((c) => c.ano === a);
           const porItem = {}; itens.forEach((c) => { porItem[c.formacao] = (porItem[c.formacao] || 0) + c.horas; });
