@@ -8,7 +8,10 @@
   'use strict';
   const { D, esc, iniciais, guia, cartao, painel, lista, pill, botao, link, acoes, campo } = AF;
   const T = AF.TELAS_PROF = {};
-  const CALCULADORA = 'https://formacaocontinuada-hue.github.io/calculadora-etapa1/?de=professor';
+  const CALCULADORA = 'https://formacaocontinuada-hue.github.io/calculadora-etapa1/?de=professor'; // abre nesta aba; o Voltar da Calculadora traz para cá
+  // Formulário da carteira (o mesmo que a escola repassa). É do Google: abre em outra aba, depois de enviar é só fechar.
+  const FORM_CARTEIRA = 'https://forms.gle/VdyqbNfHvVTnbWnV8';
+  const formCarteira = () => FORM_CARTEIRA; // não usar D.formulario: no perfil do professor ele fica com o link de exemplo
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
   const eu = () => D.perfilProfessor[AF.prof.p];
@@ -38,6 +41,8 @@
           cartao('#/historico', 'em-dados-01', 'Histórico formativo', 'Tudo o que você fez, ano por ano.') +
           cartao('#/calculadora', 'calculadora', 'Calculadora da Formação', 'Quanto você já tem de formação em ' + ano() + '.') +
           cartao('#/meus-dados', 'editar-perfil', 'Meus dados', 'Foto, WhatsApp, e-mail de contato e aniversário.') +
+          '<a class="tool-card" href="' + esc(formCarteira()) + '" target="_blank" rel="noopener"><img class="tool-card-icon" src="' + AF.mascote('quadro') + '" alt="" width="88" height="88">' +
+            '<strong>Formulário da carteira</strong><small>' + (carteira ? 'A sua carteira já saiu. Use só se a escola pedir.' : 'Mande a foto e os dados da carteira pelo celular.') + ' Abre o formulário do Google em outra aba.</small></a>' +
         '</div>'
     };
   };
@@ -48,7 +53,7 @@
     if (!q.carteira) {
       return { titulo: 'Minha carteira', lugar: 'minha-carteira', caminho: [['Minha carteira']],
         html: guia('aguardando', 'A sua carteira de ' + D.anoCarteira + ' <b>ainda não foi emitida</b>. Ela aparece aqui depois que a escola emitir.') +
-          painel('Como conseguir', 'O que falta', '<ol class="af-passo-a-passo"><li>A escola precisa ter a sua <b>foto</b> (você pode mandar pelo formulário que a escola repassa, ou em <a href="#/meus-dados">Meus dados</a>).</li><li>Com a foto, a escola emite a carteira.</li><li>Pronto: ela aparece aqui e também sai impressa.</li></ol>' +
+          painel('Como conseguir', 'O que falta', '<ol class="af-passo-a-passo"><li>A escola precisa ter a sua <b>foto</b> (você pode mandar pelo <a href="' + esc(formCarteira()) + '" target="_blank" rel="noopener">formulário da carteira</a> ou em <a href="#/meus-dados">Meus dados</a>).</li><li>Com a foto, a escola emite a carteira.</li><li>Pronto: ela aparece aqui e também sai impressa.</li></ol>' +
             '<p>Situação da foto: ' + (q.foto === 'ENVIADA' ? pill('pill-ok', 'enviada') : q.foto === 'RECUSADA' ? pill('pill-danger', 'recusada: mande outra') : pill('pill-waiting', 'falta')) + '</p>') };
     }
     return {
@@ -127,7 +132,7 @@
       html: guia('calculadora', 'Quanto você já tem de formação em <b>' + ano() + '</b>, separado por item. A conta usa os seus certificados e as cargas previstas nas regras do ano.') +
         painel('Ano de ' + ano(), 'Sua formação no ano', (metas.length ? linhas : '<p>As metas do ano entram aqui quando as regras de ' + ano() + ' forem cadastradas. Enquanto isso, use a Calculadora completa.</p>') +
           '<p class="af-quando">A porcentagem é: horas que você fez ÷ horas previstas × 100. Falta algum certificado? Peça para a escola pedir a correção.</p>' +
-          acoes('<a class="button button-ghost" href="' + CALCULADORA + '" target="_blank" rel="noopener">Abrir a Calculadora completa</a>'))
+          acoes('<a class="button button-ghost" href="' + CALCULADORA + '">Abrir a Calculadora completa</a>'))
     };
   };
 
