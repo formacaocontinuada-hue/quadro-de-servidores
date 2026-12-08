@@ -12,7 +12,7 @@
   const hojeBR = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
   AF.hojeBR = hojeBR;
   // Listas que podem vir como texto (teste) ou como { id, nome } (Apps Script)
-  AF.nomeDe = (lista, id) => { const x = (lista || []).find((c) => (typeof c === 'string' ? c : c.id) === id); return x ? (typeof x === 'string' ? x : x.nome) : id; };
+  AF.nomeDe = (lista, id) => { const x = (lista || []).find((c) => (typeof c === 'string' ? c : c && c.id) === id); return x ? (typeof x === 'string' ? x : x.nome) : id; };
   AF.ACOES.imprimirUma = () => AF.aviso('No teste a carteira não é gerada: o PDF de verdade vem do modelo do Drive.');
 
   // Situação de cada pessoa, para a linha e os números
@@ -163,6 +163,11 @@
   };
 
   /* ===== INCLUIR SERVIDOR (assistente) ===== */
+  const opcoesCadastro = (lista, selecionado) => (Array.isArray(lista) ? lista : [])
+    .map(item => typeof item === 'string' ? { id: item, nome: item } : item)
+    .filter(item => item && typeof item.id === 'string' && typeof item.nome === 'string' && item.id.trim() && item.nome.trim())
+    .map(({ id, nome }) => '<option value="' + esc(id) + '"' + (id === selecionado ? ' selected' : '') + '>' + esc(nome) + '</option>')
+    .join('');
   AF.estado.incluir = { passo: 0 };
   AF.TELAS.incluir = () => {
     const I = AF.estado.incluir; const caminho = [['Incluir servidor']];
@@ -182,12 +187,13 @@
     } else if (I.passo === 2) {
       corpo = guia('quadro-servidores-04', 'Agora o <b>cargo ou função</b> e o <b>tipo de vínculo</b> de ' + esc(I.nome.split(' ')[0]) + '. Estagiários e terceirizados também entram no quadro.') +
         '<section class="panel af-form"><div class="af-dois">' +
-          campo('Cargo ou função', '<select id="iCargo"><option value="">Escolha…</option>' + D.cargos.map((c) => (typeof c === 'string' ? { id: c, nome: c } : c)).map((c) => '<option value="' + esc(c.id) + '"' + (c.id === I.cargo ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>') +
-          campo('Tipo de vínculo', '<select id="iVinculo"><option value="">Escolha…</option>' + D.vinculos.map((v) => (typeof v === 'string' ? { id: v, nome: v } : v)).map((v) => '<option value="' + esc(v.id) + '"' + (v.id === I.vinculo ? ' selected' : '') + '>' + esc(v) + '</option>').join('') + '</select>') + '</div>' +
+          campo('Cargo ou função', '<select id="iCargo"><option value="">Escolha…</option>' + opcoesCadastro(D.cargos, I.cargo) + '</select>') +
+          campo('Tipo de vínculo', '<select id="iVinculo"><option value="">Escolha…</option>' + opcoesCadastro(D.vinculos, I.vinculo) + '</select>') + '</div>' +
+          '<p class="af-quando">Escola de atuação: <b>' + esc(D.escola) + '</b>. Esta inclusão não altera a lotação do RH.</p>' +
           acoes(botao('incluirCargo', 'Continuar'), botao('incluirIr', 'Voltar', 'button-ghost', ' data-ir="1"')) + '</section>';
     } else {
       corpo = guia('quadro-servidores-01', 'Confira e toque em <b>Incluir no quadro</b>.') +
-        '<section class="panel"><dl class="data-list">' + [['Nome', I.nome], ['Cargo ou função', AF.nomeDe(D.cargos, I.cargo)], ['Vínculo', AF.nomeDe(D.vinculos, I.vinculo)], ['Escola', D.escola], ['Quem está incluindo', AF.usuario.nome]]
+        '<section class="panel"><dl class="data-list">' + [['Nome', I.nome], ['Cargo ou função', AF.nomeDe(D.cargos, I.cargo)], ['Vínculo', AF.nomeDe(D.vinculos, I.vinculo)], ['Escola de atuação', D.escola], ['Quem está incluindo', AF.usuario.nome]]
           .map((r) => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
         acoes(botao('incluirSalvar', 'Incluir no quadro'), botao('incluirIr', 'Voltar', 'button-ghost', ' data-ir="2"')) + '</section>';
     }
