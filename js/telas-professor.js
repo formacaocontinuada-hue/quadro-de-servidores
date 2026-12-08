@@ -7,6 +7,9 @@
 (function (AF) {
   'use strict';
   const { D, esc, iniciais, guia, cartao, painel, lista, pill, botao, link, acoes, campo } = AF;
+  // Título de exibição do seminário emitido com a antiga etiqueta da aba.
+  const tituloCertificado = (nome) => /^cert[ _]+semalfa[ _]+2026$/i.test(String(nome || '').trim())
+    ? 'Seminário AlfabetizaMT' : nome;
   const T = AF.TELAS_PROF = {};
   const CALCULADORA = 'https://formacaocontinuada-hue.github.io/calculadora-etapa1/?de=professor'; // abre nesta aba; o Voltar da Calculadora traz para cá
   // Formulário da carteira (o mesmo que a escola repassa). É do Google: abre em outra aba, depois de enviar é só fechar.
@@ -90,7 +93,7 @@
         (anos.length ? '' : painel('Nenhum ainda', 'Seus certificados', '<p>Ainda não há certificados no seu nome. Se você participou de uma formação e o certificado não aparece, fale com a <b>equipe gestora da sua escola</b>: ela pede a correção pela Área da Escola.</p>' +
           acoes('<a class="button button-ghost" href="https://formacaocontinuada-hue.github.io/central-certificados-semec/" target="_blank" rel="noopener">Procurar na Central de Certificados</a>'))) +
         anos.map((a) => painel(String(a), 'Certificados de ' + a, eu().certificados.filter((c) => c.ano === a).map((c) =>
-          AF.certLinha({ titulo: c.evento, meta: c.formacao + ' · ' + c.data + ' · ' + c.horas + ' horas',
+          AF.certLinha({ titulo: tituloCertificado(c.evento), meta: c.formacao + ' · ' + c.data + ' · ' + c.horas + ' horas',
             botoes: [{ acao: 'teste', txt: 'Ver', extra: ' data-t="abrir" data-id="' + esc(c.id) + '"' }, { acao: 'teste', txt: 'Baixar', extra: ' data-t="baixar" data-id="' + esc(c.id) + '"' }] })).join(''),
           eu().certificados.filter((c) => c.ano === a).reduce((s, c) => s + c.horas, 0) + ' horas')).join('') +
         ((eu().externos || []).length ? painel('De outra instituição', 'Certificados que a SEMEC não emite',
@@ -113,7 +116,7 @@
           const porItem = {}; itens.forEach((c) => { porItem[c.formacao] = (porItem[c.formacao] || 0) + c.horas; });
           return painel(String(a), 'Ano de ' + a,
             '<div class="qs-resumo">' + Object.keys(porItem).map((k) => '<span><b>' + porItem[k] + ' h</b>' + esc(k) + '</span>').join('') + '</div>' +
-            lista(itens.map((c) => '<div class="af-linha"><span><span class="af-nome">' + esc(c.evento) + '</span><span class="af-sub">' + esc(c.formacao) + ' · ' + esc(c.data) + '</span></span><span class="af-horas">' + c.horas + ' h</span></div>')),
+            lista(itens.map((c) => '<div class="af-linha"><span><span class="af-nome">' + esc(tituloCertificado(c.evento)) + '</span><span class="af-sub">' + esc(c.formacao) + ' · ' + esc(c.data) + '</span></span><span class="af-horas">' + c.horas + ' h</span></div>')),
             itens.reduce((s, c) => s + c.horas, 0) + ' horas');
         }).join('')
     };
